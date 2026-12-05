@@ -76,7 +76,7 @@ export function safeguard(
   parts = clauses(source),
 ): LocatedDraft | null {
   const evidence: Evidence[] = [];
-  let status = draft.status,
+  let status = draft.intent === "preference" ? ("unclear" as const) : draft.status,
     intent = draft.intent;
   let contextual = false;
   for (const quote of draft.quotes) {
@@ -120,7 +120,7 @@ export function safeguard(
       // An exclusion cannot be inferred from the absence of a mention.
       intent = "exclusion";
       expanded = true;
-    }
+    } else if (draft.intent === "exclusion") return null;
     if (expanded) {
       contextual = true;
       evidence.push(...contexts);

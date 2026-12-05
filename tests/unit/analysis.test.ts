@@ -107,6 +107,27 @@ describe("Evidence verification", () => {
   });
 });
 describe("Derived review", () => {
+  it("extracts unfamiliar explicit deliverables and keeps alternatives unresolved", () => {
+    const a = assemble(
+      "Create a directory of local sculptors. Include geofencing at each venue. Our budget is €500 or €800.",
+    );
+    expect(a.deliverables.map((d) => d.description)).toEqual([
+      "Create a directory of local sculptors",
+      "Include geofencing at each venue",
+    ]);
+    expect(a.requirements.find((r) => r.category === "budget")?.status).toBe("unclear");
+    expect(assemble("Build something useful.").deliverables).toHaveLength(0);
+  });
+  it("rejects an exclusion label without source support", () => {
+    expect(
+      safeguard("Build a web directory.", {
+        status: "confirmed",
+        category: "scope",
+        intent: "exclusion",
+        quotes: ["web directory"],
+      }),
+    ).toBeNull();
+  });
   it("classifies the mandatory vague request", () => {
     const a = assemble("Build a modern website quickly.");
     expect(a.requirements.map((r) => [r.category, r.status])).toEqual(

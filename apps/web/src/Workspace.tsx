@@ -35,6 +35,7 @@ import { samples } from "../../../packages/shared/src/samples";
 import { Brand, Busy, CopyButton, PanelTitle, Privacy } from "./ui";
 import { download, fetchHealth, requestAnalysis } from "./lib";
 import { Findings, Overview } from "./Review";
+import { PrintReview } from "./PrintReview";
 import { BriefEditor, Deliverables, Questions } from "./Editors";
 
 const sections = [
@@ -545,11 +546,7 @@ export function Workspace() {
       <div className={toast ? "toast visible" : "toast"} role="status" aria-live="polite">
         {toast}
       </div>
-      {review && (
-        <article className="print-review">
-          <pre>{exportReview(review)}</pre>
-        </article>
-      )}
+      {review && <PrintReview review={review} />}
     </>
   );
 }

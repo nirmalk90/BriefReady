@@ -1586,12 +1586,44 @@ select {
     display: block;
     color: #111;
   }
-  .print-review pre {
+  .print-review p,
+  .print-review blockquote {
     font:
       10.5pt/1.5 Inter,
       Arial,
       sans-serif;
+    color: #272638;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+  }
+  .print-review header {
+    border-bottom: 2px solid #5141bd;
+    padding-bottom: 4mm;
+  }
+  .print-review h1 {
+    font-size: 23pt;
+    line-height: 1.2;
+    margin: 2mm 0;
+  }
+  .print-review h2 {
+    font-size: 16pt;
+    font-weight: 650;
+    margin: 6mm 0 2mm;
+    break-after: avoid;
+  }
+  .print-review h3 {
+    font-size: 11pt;
+    font-weight: 650;
+    break-after: avoid;
+  }
+  .print-review section {
+    padding: 2mm 0;
+    border-bottom: 1px solid #e8e7ed;
+    break-inside: avoid;
+  }
+  .print-review blockquote {
+    padding-left: 3mm;
+    border-left: 2px solid #aaa1d5;
+    margin: 2mm 0;
   }
 }

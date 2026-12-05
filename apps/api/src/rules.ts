@@ -100,6 +100,7 @@ export function extractRules(source: string): {
   const drafts: Draft[] = [];
   for (const p of parts) {
     const s = p.quote;
+    const firstDraft = drafts.length;
     function add(
       quote: string,
       category: Category,
@@ -155,7 +156,9 @@ export function extractRules(source: string): {
       /\b(?:budget|cost|spend|allocated|afford|limit|cap|pay|quote|price|maximum)\b/i.test(s) &&
       [...s.matchAll(money)].length
     ) {
-      add(s, "budget", "constraint");
+      const alternatives =
+        [...s.matchAll(money)].length > 1 && /\b(?:or|versus|alternatively)\b/i.test(s);
+      add(s, "budget", "constraint", alternatives ? "unclear" : "confirmed");
     }
     if (
       /\b(?:by|deliver|deadline|due|launch|live|finish|release|ready|complete|date|before|on)\b/i.test(
@@ -239,6 +242,21 @@ export function extractRules(source: string): {
         continue;
       }
       scan(pattern, category, "constraint", "unclear");
+    }
+    // Unfamiliar deliverables can still be quoted directly from an explicit instruction.
+    const directive =
+      /^(?:please\s+)?(build|create|develop|design|produce|add|include|implement|enable|support)\s+(.+)$/i.exec(
+        s,
+      );
+    const local = drafts.slice(firstDraft);
+    if (directive && !local.some((d) => d.intent === "deliverable") && !owner.test(s)) {
+      const category = /^(?:add|include|implement|enable|support)$/i.test(directive[1])
+        ? "features"
+        : "scope";
+      const ambiguous =
+        local.some((d) => d.status === "unclear") ||
+        /\b(?:something|anything|whatever|stuff|etc)\b/i.test(directive[2]);
+      add(s, category, "deliverable", ambiguous ? "unclear" : "confirmed");
     }
   }
   return { drafts, profile, relevant };

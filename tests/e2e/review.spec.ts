@@ -1,5 +1,23 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
+test("print output contains the original request and all editable sections", async ({ page }) => {
+  await page.goto("/review?sample=bakery");
+  await page.getByRole("button", { name: "Analyze Request", exact: true }).click();
+  await page.getByRole("heading", { name: "Review overview" }).waitFor();
+  await page.emulateMedia({ media: "print" });
+  const print = page.getByRole("article", { name: "Printable project review" });
+  await expect(print).toBeVisible();
+  for (const heading of [
+    "Original request",
+    "Requirements",
+    "Project brief",
+    "Deliverables checklist",
+    "Client questions",
+  ])
+    await expect(print.getByRole("heading", { name: heading, exact: true })).toBeVisible();
+  const pdf = await page.pdf({ format: "A4" });
+  expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
+});
 const message =
   "Build a website for our bakery with a contact form. We will send the logo. The design should be modern.";
 test("anonymous request to edited, copied, exported and cleared brief", async ({
