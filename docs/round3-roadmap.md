@@ -1,0 +1,9 @@
+# Round 3 improvements
+
+| Improvement                | User outcome                                                                      | Planned implementation and demonstration                                                                                                                                                                               |
+| -------------------------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Client clarification loop  | Turn a client's reply into an updated brief while retaining the original request. | Record each answer as a separate source, link it to its question and verify new quotations before updating outstanding decisions. Demonstrate an answered deadline question alongside its original ambiguous wording.  |
+| Scope change intelligence  | Identify what changed between two versions before re-estimating the work.         | Compare verified findings across sources, surface additions, removals, changed quantities and ownership, and let the reviewer inspect paired citations. Demonstrate a page count change and a newly requested feature. |
+| Acceptance criteria engine | Agree on measurable completion checks for confirmed deliverables.                 | Generate proposed criteria linked to the deliverable and require explicit user approval. Demonstrate a contact form with proposed validation, submission and confirmation checks.                                      |
+
+The Round 2 data model already links requirements, citations and dependent items. Each improvement needs new interaction and verification work. None of these three workflows is claimed as shipped in Round 2.
