@@ -5,10 +5,14 @@
 | Check                              | Observed result                                                                                                                       |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | TypeScript and production bundling | Passed. Produced static browser assets, the Node service and a server-backed Worker                                                   |
-| Vitest and Supertest               | 31 tests passed in two suites                                                                                                         |
+| Vitest and Supertest               | 33 tests passed in two suites                                                                                                         |
 | Annotated fallback evaluation      | 25 of 25 cases met their specified expectations. 412 assertions, 180 findings, 73 source spans checked and 29 checklist items checked |
-| Local browser journeys             | 6 passed, covering three journeys at both viewport sizes                                                                              |
+| Local browser journeys             | 8 passed, covering four journeys at both viewport sizes                                                                               |
+| Public browser journeys            | 8 passed in 7.2 seconds on the public release. No account or authenticated browser state was used                                     |
+| Quality and dependency checks      | ESLint, Prettier and TypeScript passed. The production dependency audit reported zero known vulnerabilities                           |
 | Live provider                      | Pending a configured provider project, key and model. Provider transport and failure handling were exercised with test doubles        |
+
+The public landing page and health API returned HTTP 200. A custom request to create a directory of local sculptors and include geofencing produced both deliverables, preserved the two alternative budgets as unclear and returned matching source offsets. The verified deployment used rule-based mode. [Public site](https://briefready-coderx.orangerabbit32.chatgpt.site) · [Health endpoint](https://briefready-coderx.orangerabbit32.chatgpt.site/api/health)
 
 ## What the tests exercise
 
@@ -16,7 +20,7 @@
 - All six mandatory acceptance cases. The annotated set also covers mobile, marketing, inventory, college, design, non-project text, multiple deliverables, multiline input and an instruction embedded in a request.
 - Validated API responses, structured Gemini and OpenAI payloads, retry recovery, malformed outputs, unsupported evidence, unavailable service, errors, body limits, exact-origin CORS and rate limiting.
 - Anonymous navigation, actual clipboard paste, analysis, source highlighting, brief and question edits, checklist tracking, client-ready copying, Markdown download and full reset. A separate scenario recovers from an interrupted API request. Another verifies clipboard-denial guidance, keyboard submission and safe rendering of client markup.
-- Real screenshots were captured from the running application on desktop and mobile. [Landing](screenshots/landing.png) · [Evidence](screenshots/evidence.png) · [Mobile](screenshots/mobile.png)
+- The print check renders a PDF, verifies its signature and checks the visible report headings. Real screenshots were captured from the public application on desktop and mobile. [Landing](screenshots/landing.png) · [Evidence](screenshots/evidence.png) · [Mobile](screenshots/mobile.png)
 
 The browser run initially uncovered an ambiguous form-label lookup for a question editor. Separate label and control IDs resolved it. The full desktop and mobile workflow passed on rerun.
 

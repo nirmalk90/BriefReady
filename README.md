@@ -4,6 +4,8 @@
 
 Freelancers and small teams often have to estimate work from a message that leaves out pages, content, a deadline or the definition of done. BriefReady identifies what the client said, keeps unresolved decisions visible and prepares questions to send back. A single request can be reviewed without an account.
 
+**Public judging links** · [Open BriefReady](https://briefready-coderx.orangerabbit32.chatgpt.site) · [Review a sample](https://briefready-coderx.orangerabbit32.chatgpt.site/review?sample=bakery) · [API health](https://briefready-coderx.orangerabbit32.chatgpt.site/api/health)
+
 ![BriefReady landing page with an interactive bakery review](docs/screenshots/landing.png)
 
 ## Try the workflow
@@ -101,4 +103,4 @@ English extraction and semantic checks are conservative. The fallback recognises
 
 Round 3 reserves a client-answer clarification loop, scope comparison between revisions and proposed acceptance criteria. [Round 3 roadmap](docs/round3-roadmap.md)
 
-The submission packet includes the original-plan comparison, current verification status and open participant fields. [Round 2 submission](docs/round2-submission.md) · [Contributions](docs/contributions.md) · [AI assistance disclosure](docs/ai-assistance-disclosure.md)
+The submission packet includes the original-plan comparison, verified public test results and open participant fields. [Round 2 PDF](docs/BriefReady-Round-2.pdf) [Round 2 submission](docs/round2-submission.md) · [Contributions](docs/contributions.md) · [AI assistance disclosure](docs/ai-assistance-disclosure.md)
